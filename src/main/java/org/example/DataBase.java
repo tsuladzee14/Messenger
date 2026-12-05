@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DataBase {
-    private String url = "jdbc:mysql://localhost:3306/messenger";
+    private String url;
     private String user;
     private String password;
 
