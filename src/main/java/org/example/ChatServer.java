@@ -1,4 +1,4 @@
-import org.example.*;
+package org.example;
 
 import java.io.IOException;
 import java.net.ServerSocket;
