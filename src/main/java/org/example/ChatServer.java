@@ -31,7 +31,7 @@ public class ChatServer {
     }
 
     public static void main(String[] args) throws IOException {
-        DataBase db = new DataBase("jdbc:mysql://localhost:3306/messenger", "root", "Datuna2010!");
+        DataBase db = DataBase.fromFile("db.properties");
         new ChatServer(5000, db).start();
     }
 }
