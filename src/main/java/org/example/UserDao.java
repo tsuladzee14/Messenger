@@ -33,7 +33,8 @@ public class UserDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             ResultSet rs = ps.executeQuery();
-            return rs.next() ? mapUser(rs) : null;
+            if (rs.next()) return mapUser(rs);
+            return null;
         }
     }
 
@@ -43,7 +44,8 @@ public class UserDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
-            return rs.next() ? mapUser(rs) : null;
+            if (rs.next()) return mapUser(rs);
+            return null;
         }
     }
 
@@ -54,13 +56,16 @@ public class UserDao {
             ps.setString(1, username);
             ps.setString(2, password);
             ResultSet rs = ps.executeQuery();
-            return rs.next() ? mapUser(rs) : null;
+            if (rs.next()) return mapUser(rs);
+            return null;
         }
     }
 
     private User mapUser(ResultSet rs) throws SQLException {
         Timestamp ts = rs.getTimestamp("created_at");
-        LocalDateTime createdAt = ts != null ? ts.toLocalDateTime() : null;
+        LocalDateTime createdAt;
+        if (ts != null) createdAt = ts.toLocalDateTime();
+        else createdAt = null;
         return new User(rs.getInt("id"), rs.getString("username"), rs.getString("password"), createdAt);
     }
 }

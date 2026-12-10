@@ -18,7 +18,8 @@ public class RoomDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, name);
             ResultSet rs = ps.executeQuery();
-            return rs.next() ? mapRoom(rs) : null;
+            if (rs.next()) return mapRoom(rs);
+            return null;
         }
     }
 
@@ -31,7 +32,8 @@ public class RoomDao {
             ResultSet keys = ps.getGeneratedKeys();
             if (keys.next()) {
                 Room created = findByName(name);
-                return created != null ? created : new Room(keys.getInt(1), name, LocalDateTime.now());
+                if (created != null) return created;
+                return new Room(keys.getInt(1), name, LocalDateTime.now());
             }
             throw new SQLException("No generated ID returned");
         }
@@ -68,7 +70,9 @@ public class RoomDao {
 
     private Room mapRoom(ResultSet rs) throws SQLException {
         Timestamp ts = rs.getTimestamp("created_at");
-        LocalDateTime createdAt = ts != null ? ts.toLocalDateTime() : null;
+        LocalDateTime createdAt;
+        if (ts != null) createdAt = ts.toLocalDateTime();
+        else createdAt = null;
         return new Room(rs.getInt("id"), rs.getString("name"), createdAt);
     }
 }

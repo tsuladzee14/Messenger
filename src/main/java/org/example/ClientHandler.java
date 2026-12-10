@@ -267,7 +267,9 @@ public class ClientHandler implements Runnable, Recipient {
     private void logout() {
         if (user != null) {
             String leftUser = user.getUsername();
-            String leftRoom = currentRoom != null ? currentRoom.getName() : null;
+            String leftRoom;
+            if (currentRoom != null) leftRoom = currentRoom.getName();
+            else leftRoom = null;
             chat.removeOnline(leftUser);
             if (leftRoom != null) {
                 chat.broadcastToRoom(leftRoom, "INFO " + leftUser + " left " + leftRoom, leftUser);
@@ -278,7 +280,9 @@ public class ClientHandler implements Runnable, Recipient {
     }
 
     private String formatMessage(Message m) {
-        String time = m.getSentAt() != null ? m.getSentAt().format(TIME_FORMAT) : "00:00";
+        String time;
+        if (m.getSentAt() != null) time = m.getSentAt().format(TIME_FORMAT);
+        else time = "00:00";
         return "[" + time + "] " + m.getSenderName() + ": " + m.getText();
     }
 }

@@ -52,7 +52,8 @@ public class MessageDao {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
-            return rs.next() ? mapMessage(rs) : null;
+            if (rs.next()) return mapMessage(rs);
+            return null;
         }
     }
 
@@ -82,19 +83,26 @@ public class MessageDao {
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            return rs.next() ? rs.getInt(1) : 0;
+            if (rs.next()) return rs.getInt(1);
+            return 0;
         }
     }
 
     private Message mapMessage(ResultSet rs) throws SQLException {
         int rVal = rs.getInt("room_id");
-        Integer roomId = rs.wasNull() ? null : rVal;
+        Integer roomId;
+        if (rs.wasNull()) roomId = null;
+        else roomId = rVal;
 
         int pVal = rs.getInt("receiver_id");
-        Integer receiverId = rs.wasNull() ? null : pVal;
+        Integer receiverId;
+        if (rs.wasNull()) receiverId = null;
+        else receiverId = pVal;
 
         Timestamp ts = rs.getTimestamp("sent_at");
-        LocalDateTime sentAt = ts != null ? ts.toLocalDateTime() : null;
+        LocalDateTime sentAt;
+        if (ts != null) sentAt = ts.toLocalDateTime();
+        else sentAt = null;
 
         return new Message(
                 rs.getInt("id"),
